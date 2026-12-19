@@ -1,4 +1,4 @@
--- MyBengkel (NIM 202553069 -> varian 9: Bengkel Servis Motor)
+-- SIBengkel (NIM 202553069 -> varian 9: Bengkel Servis Motor)
 -- Microsoft SQL Server (diuji pada sintaks T-SQL; jalankan di SSMS: File > Open > Execute / F5)
 -- Script membuat ulang database 'sibengkel' beserta 5 tabel dan data contoh.
 USE master;
@@ -127,3 +127,9 @@ UPDATE item_servis SET stok = stok - 1 WHERE kode = 'SP-001';
 UPDATE item_servis SET stok = stok - 2 WHERE kode = 'SP-002';
 UPDATE item_servis SET stok = stok - 2 WHERE kode = 'SP-003';
 GO
+
+-- buat login khusus lewat New Query di SSMS
+CREATE LOGIN sibengkel_app WITH PASSWORD = 'Sibengkel#2026', CHECK_POLICY = OFF;
+USE sibengkel;
+CREATE USER sibengkel_app FOR LOGIN sibengkel_app;
+ALTER ROLE db_owner ADD MEMBER sibengkel_app;
