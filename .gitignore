@@ -1,0 +1,6 @@
+target/
+*.class
+.vscode/
+.idea/
+db.local.properties
+out/
