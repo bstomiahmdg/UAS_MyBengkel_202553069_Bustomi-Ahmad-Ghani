@@ -52,9 +52,21 @@ Teknologi: Java 17, Swing, JDBC murni (tanpa ORM), SQL Server (alternatif MySQL)
 - Pengujian: `ItemServisDaoTest` (simpan, kode duplikat, pencarian, ubah, hapus).
 - Menu utama mendapat tombol **Data Item Servis**.
 
-### Hari 4 - Transaksi servis (commit `hari-4`) - belum dikerjakan
-- Rencana: `ServisDao` dengan transaksi JDBC (commit dan rollback), `ServisService` untuk aturan bisnis
-  (batas unit, stok cukup), form transaksi master-detail, serta Selesai dan Batal (stok dikembalikan).
+### Hari 4 - Transaksi servis (commit `hari-4`)
+- `dao.ServisDao`: satu transaksi JDBC (`setAutoCommit(false)`, `commit`, `rollback`) yang menyimpan nomor nota
+  otomatis (`SRV-yyyyMMdd-001`), header `servis`, seluruh baris `detail_servis`, dan mengurangi stok sparepart.
+  Bila satu langkah gagal, semuanya dibatalkan. Termasuk `perbaruiStatus` (SELESAI/BATAL; BATAL mengembalikan
+  stok dalam transaksi yang sama), pencarian gabungan (kata, status, rentang tanggal), dan pemuatan nota beserta detail.
+- `service.ServisService`: aturan bisnis sebelum menyimpan: minimal satu item, total unit tidak melebihi
+  `pelanggan.getBatasItem()` (Reguler 5, Member 10), dan stok sparepart cukup. Selesaikan dan batalkan nota
+  hanya untuk status DIPROSES.
+- Polymorphism pada perhitungan: `DetailServis` menghitung subtotal lewat `item.hitungBiaya()`, `Servis.getDiskon()`
+  lewat `pelanggan.getPersenDiskon()`, stok lewat `item.isMemakaiStok()`, tanpa `instanceof` atau `if jenis`.
+- `view.FormServis` (master-detail): tab **Nota Servis Baru** (pilih pelanggan, no. polisi, keluhan, tambah/hapus item,
+  ringkasan total, diskon, total bayar) dan tab **Daftar Servis** (filter, detail nota, Selesaikan, Batalkan).
+- Pengujian: `ServisServiceTest` (simpan header+detail+stok, diskon member, batas item, stok kurang,
+  rollback di tengah transaksi, batal mengembalikan stok, selesai, filter gabungan).
+- Menu utama mendapat tombol **Transaksi Servis**.
 
 ### Hari 5 - Laporan, pengujian, perapian (commit `hari-5`) - belum dikerjakan
 - Rencana: laporan L1 (nota per nomor) dan L2 (rekap per periode) berupa PDF, uji integrasi,
