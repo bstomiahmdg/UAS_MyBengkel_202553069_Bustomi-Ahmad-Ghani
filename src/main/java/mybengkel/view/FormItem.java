@@ -96,10 +96,10 @@ public class FormItem extends JFrame {
             g.gridx = 3; p.add((java.awt.Component) baris[r][3], g);
         }
         JPanel tombol = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        tombol.add(aksi("Simpan", this::simpan));
-        tombol.add(aksi("Ubah", this::ubah));
-        tombol.add(aksi("Hapus", this::hapus));
-        tombol.add(aksi("Bersihkan", this::bersihkan));
+        tombol.add(UiUtil.tombol("Simpan", this::simpan));
+        tombol.add(UiUtil.tombol("Ubah", this::ubah));
+        tombol.add(UiUtil.tombol("Hapus", this::hapus));
+        tombol.add(UiUtil.tombol("Bersihkan", this::bersihkan));
         g.gridx = 0; g.gridy = 3; g.gridwidth = 4; p.add(tombol, g);
         return p;
     }
@@ -110,15 +110,10 @@ public class FormItem extends JFrame {
         p.add(txtCari);
         p.add(new JLabel("Jenis:"));
         p.add(cmbFilter);
-        p.add(aksi("Cari", this::muatData));
+        p.add(UiUtil.tombol("Cari", this::muatData));
         return p;
     }
 
-    private JButton aksi(String teks, Runnable r) {
-        JButton b = new JButton(teks);
-        b.addActionListener(e -> r.run());
-        return b;
-    }
 
     private void muatData() {
         try {

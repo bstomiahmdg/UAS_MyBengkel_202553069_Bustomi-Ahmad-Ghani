@@ -31,6 +31,7 @@ public class MenuUtama extends JFrame {
         tambahTombol("Data Pelanggan", () -> new FormPelanggan().setVisible(true));
         tambahTombol("Data Item Servis", () -> new FormItem().setVisible(true));
         tambahTombol("Transaksi Servis", () -> new FormServis(petugas).setVisible(true));
+        tambahTombol("Laporan", () -> new FormLaporan().setVisible(true));
         tambahTombol("Keluar", this::keluar);
 
         add(sapaan, BorderLayout.NORTH);

@@ -110,8 +110,8 @@ public class FormServis extends JFrame {
         pilih.add(cmbItem);
         pilih.add(new JLabel("Jumlah"));
         pilih.add(spnJumlah);
-        pilih.add(aksi("Tambah", this::tambahItem));
-        pilih.add(aksi("Hapus baris", this::hapusBaris));
+        pilih.add(UiUtil.tombol("Tambah", this::tambahItem));
+        pilih.add(UiUtil.tombol("Hapus baris", this::hapusBaris));
 
         JPanel kiri = new JPanel(new BorderLayout());
         kiri.add(atas, BorderLayout.NORTH);
@@ -125,8 +125,8 @@ public class FormServis extends JFrame {
         ringkas.add(lblDiskon);
         ringkas.add(lblBayar);
         JPanel tombol = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        tombol.add(aksi("Simpan Servis", this::simpanServis));
-        tombol.add(aksi("Nota Baru", this::resetNota));
+        tombol.add(UiUtil.tombol("Simpan Servis", this::simpanServis));
+        tombol.add(UiUtil.tombol("Nota Baru", this::resetNota));
         bawah.add(ringkas, BorderLayout.WEST);
         bawah.add(tombol, BorderLayout.SOUTH);
 
@@ -244,11 +244,11 @@ public class FormServis extends JFrame {
         filter.add(txtDari);
         filter.add(new JLabel("Sampai:"));
         filter.add(txtSampai);
-        filter.add(aksi("Filter", this::muatDaftar));
+        filter.add(UiUtil.tombol("Filter", this::muatDaftar));
 
         JPanel tombol = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        tombol.add(aksi("Selesaikan", this::selesaikan));
-        tombol.add(aksi("Batalkan", this::batalkan));
+        tombol.add(UiUtil.tombol("Selesaikan", this::selesaikan));
+        tombol.add(UiUtil.tombol("Batalkan", this::batalkan));
         tombolTambahan(tombol);
 
         tabelDaftar.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -269,9 +269,18 @@ public class FormServis extends JFrame {
         return p;
     }
 
-    /** Titik pengait untuk tombol tambahan (cetak nota ditambahkan pada Hari 5). */
+    /** Tombol tambahan pada daftar servis: cetak nota (L1). */
     private void tombolTambahan(JPanel tombol) {
-        // kosong pada Hari 4
+        tombol.add(UiUtil.tombol("Cetak Nota", this::cetakNota));
+    }
+
+    private void cetakNota() {
+        Servis s = servisTerpilih();
+        if (s == null) {
+            UiUtil.peringatan(this, "Pilih nota pada tabel terlebih dahulu.");
+            return;
+        }
+        FormLaporan.tampilNota(this, s);
     }
 
     private LocalDate bacaTanggal(JTextField f, String nama) {
@@ -358,9 +367,4 @@ public class FormServis extends JFrame {
         }
     }
 
-    private JButton aksi(String teks, Runnable r) {
-        JButton b = new JButton(teks);
-        b.addActionListener(e -> r.run());
-        return b;
-    }
 }

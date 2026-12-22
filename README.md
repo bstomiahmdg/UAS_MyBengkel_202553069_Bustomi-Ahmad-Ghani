@@ -68,9 +68,17 @@ Teknologi: Java 17, Swing, JDBC murni (tanpa ORM), SQL Server (alternatif MySQL)
   rollback di tengah transaksi, batal mengembalikan stok, selesai, filter gabungan).
 - Menu utama mendapat tombol **Transaksi Servis**.
 
-### Hari 5 - Laporan, pengujian, perapian (commit `hari-5`) - belum dikerjakan
-- Rencana: laporan L1 (nota per nomor) dan L2 (rekap per periode) berupa PDF, uji integrasi,
-  refactoring, dan dokumen akhir.
+### Hari 5 - Laporan, pengujian, perapian (commit `hari-5`)
+- `dao.LaporanDao`: query rekap L2 dengan JOIN 3 tabel (`servis`, `pelanggan`, `detail_servis`),
+  `COUNT(DISTINCT)`, `SUM`, `GROUP BY`; diskon diambil lewat subquery agar tidak terhitung ganda.
+- `report.PdfLaporan` (OpenPDF): **L1** nota servis per nomor transaksi dan **L2** rekap per pelanggan pada
+  rentang tanggal (nota BATAL tidak dihitung), lengkap dengan baris total.
+- `view.PreviewDialog` (Apache PDFBox): preview PDF di dalam aplikasi, tombol **Simpan PDF** dan **Cetak** ke printer.
+- `view.FormLaporan`: cari nota per nomor (L1) dan rekap per periode (L2); tombol **Cetak Nota** juga ada di Daftar Servis.
+- Refactoring: (1) query daftar nota N+1 diganti satu query `IN (...)`; (2) method `aksi()` yang terduplikasi
+  di tiga form dipusatkan menjadi `UiUtil.tombol()`.
+- Pengujian: 29 uji (`ModelTest`, `PelangganDaoTest`, `ItemServisDaoTest`, `ServisServiceTest`, `LaporanTest`).
+- Dokumen: `docs/Template-Pengerjaan-UAS-PBO-202553069.docx`, `docs/screenshots/`, `docs/laporan/` (contoh PDF L1 dan L2).
 
 ## Menjalankan (SQL Server / SSMS)
 1. Buka `sql/sibengkel_sqlserver.sql` di SSMS lalu Execute (F5). Cek: `SELECT * FROM sibengkel.dbo.petugas;`
@@ -85,4 +93,19 @@ CREATE LOGIN sibengkel_app WITH PASSWORD = 'Sibengkel#2026', CHECK_POLICY = OFF;
 USE sibengkel;
 CREATE USER sibengkel_app FOR LOGIN sibengkel_app;
 ALTER ROLE db_owner ADD MEMBER sibengkel_app;
+```
+
+## Struktur package
+
+```
+mybengkel
+ |- Main                  titik masuk (GUI atau --demo)
+ |- model                 Pelanggan, Reguler, Member, ItemServis, Jasa, Sparepart,
+ |                        Petugas, Servis, DetailServis, StatusServis, *Factory
+ |- dao                   Dao<T>, PelangganDao, ItemServisDao, ServisDao, PetugasDao, LaporanDao
+ |- service               ServisService (aturan bisnis transaksi)
+ |- view                  LoginForm, MenuUtama, FormPelanggan, FormItem, FormServis,
+ |                        FormLaporan, PreviewDialog, UiUtil   (tanpa SQL)
+ |- report                PdfLaporan (OpenPDF), RekapPelanggan
+ `- util                  Koneksi, HashUtil, Rupiah, PesanError, *Exception
 ```

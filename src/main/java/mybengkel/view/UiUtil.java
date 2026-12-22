@@ -1,6 +1,7 @@
 package mybengkel.view;
 
 import java.awt.Component;
+import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
@@ -41,6 +42,13 @@ final class UiUtil {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(namaField + " harus berupa angka bulat.");
         }
+    }
+
+    /** Tombol dengan aksi; menggantikan method aksi() yang tadinya diduplikasi di tiga form. */
+    static JButton tombol(String teks, Runnable aksi) {
+        JButton b = new JButton(teks);
+        b.addActionListener(e -> aksi.run());
+        return b;
     }
 
     static DefaultTableModel modelTabel(String... kolom) {
